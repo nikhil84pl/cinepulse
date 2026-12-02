@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CinePulse — Movie Reviews, OTT Release Dates & Box Office</title>
+  <meta name="description" content="Latest Bollywood, Hollywood & South movie reviews, OTT release dates, upcoming movies, and daily box office collection updates." />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, sans-serif; }
+    body { background-color: #0b0b0f; color: #ffffff; line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+
+    /* Navbar */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(11, 11, 15, 0.95); backdrop-filter: blur(8px);
+      border-bottom: 1px solid #222; padding: 14px 5%;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .logo { font-size: 26px; font-weight: 800; color: #e50914; letter-spacing: 1px; cursor: pointer; }
+    .logo span { color: #fff; }
+    nav { display: flex; gap: 18px; flex-wrap: wrap; }
+    nav button {
+      background: none; border: none; color: #ccc; font-size: 15px; font-weight: 600;
+      cursor: pointer; padding: 6px 10px; border-radius: 6px; transition: 0.2s;
+    }
+    nav button:hover, nav button.active { background: #e50914; color: #fff; }
+    .search-box input {
+      background: #181820; border: 1px solid #333; color: #fff;
+      padding: 8px 14px; border-radius: 20px; width: 220px; outline: none;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(to right, rgba(11,11,15,0.95) 35%, rgba(11,11,15,0.3)),
+                  url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=1400&q=80') center/cover;
+      padding: 70px 5%; border-bottom: 1px solid #222;
+    }
+    .hero-tag { background: #e50914; padding: 4px 10px; border-radius: 4px; font-size: 12px; font-weight: 700; text-transform: uppercase; }
+    .hero h1 { font-size: 38px; margin: 12px 0; max-width: 650px; line-height: 1.2; }
+    .hero p { color: #ccc; max-width: 580px; margin-bottom: 20px; }
+    .btn-primary {
+      background: #e50914; color: #fff; border: none; padding: 12px 24px;
+      font-size: 15px; font-weight: 700; border-radius: 6px; cursor: pointer;
+    }
+
+    /* Movie Grid */
+    .container { padding: 35px 5%; max-width: 1300px; margin: auto; }
+    .section-title { font-size: 22px; margin-bottom: 20px; border-left: 4px solid #e50914; padding-left: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 22px; }
+    .card {
+      background: #15151e; border-radius: 10px; overflow: hidden; border: 1px solid #252532;
+      transition: transform 0.25s; cursor: pointer; display: flex; flex-direction: column;
+    }
+    .card:hover { transform: translateY(-6px); border-color: #e50914; }
+    .card img { width: 100%; height: 300px; object-fit: cover; }
+    .card-body { padding: 15px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .badge {
+      display: inline-block; background: #262635; color: #ff4d5a; font-size: 11px;
+      font-weight: 700; padding: 3px 8px; border-radius: 4px; margin-bottom: 8px; width: fit-content;
+    }
+    .card h3 { font-size: 18px; margin-bottom: 6px; }
+    .meta { font-size: 13px; color: #999; margin-bottom: 10px; }
+    .card-footer { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #46d369; font-weight: 700; }
+
+    /* Article Detail View */
+    #article-view { display: none; padding: 35px 5%; max-width: 950px; margin: auto; }
+    .back-btn {
+      background: #222; color: #fff; border: none; padding: 8px 16px;
+      border-radius: 6px; cursor: pointer; margin-bottom: 20px; font-weight: 600;
+    }
+    .article-header { display: flex; flex-wrap: wrap; gap: 25px; margin-bottom: 25px; background: #15151e; padding: 20px; border-radius: 12px; }
+    .article-header img { width: 220px; border-radius: 8px; object-fit: cover; }
+    .article-info { flex: 1; min-width: 260px; }
+    .article-info h1 { font-size: 28px; margin-bottom: 10px; }
+    .info-table { width: 100%; border-collapse: collapse; margin: 20px 0; background: #15151e; border-radius: 8px; overflow: hidden; }
+    .info-table th, .info-table td { padding: 12px 15px; border-bottom: 1px solid #262635; text-align: left; }
+    .info-table th { color: #aaa; width: 35%; }
+    .trailer-box { margin: 25px 0; border-radius: 10px; overflow: hidden; border: 1px solid #333; }
+    .article-text { color: #ddd; font-size: 16px; line-height: 1.8; }
+
+    /* Legal Modal */
+    .legal-box { display: none; background: #15151e; padding: 25px; border-radius: 10px; margin: 30px 5%; border: 1px solid #333; }
+
+    /* Footer */
+    footer { background: #07070a; border-top: 1px solid #222; padding: 30px 5%; text-align: center; color: #888; margin-top: 50px; }
+    .footer-links { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-bottom: 12px; }
+    .footer-links button { background: none; border: none; color: #bbb; cursor: pointer; font-size: 14px; }
+    .footer-links button:hover { color: #e50914; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo" onclick="showHome()">CINE<span>PULSE</span></div>
+    <nav id="nav-links">
+      <button class="active" onclick="filterCategory('All', this)">All</button>
+      <button onclick="filterCategory('Review', this)">Reviews</button>
+      <button onclick="filterCategory('OTT Guide', this)">OTT Guides</button>
+      <button onclick="filterCategory('Upcoming', this)">Upcoming</button>
+      <button onclick="filterCategory('Box Office', this)">Box Office</button>
+    </nav>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search movies, OTT..." onkeyup="searchMovies()" />
+    </div>
+  </header>
+
+  <!-- Main Home View -->
+  <div id="home-view">
+    <section class="hero">
+      <span class="hero-tag">Featured Update</span>
+      <h1>Avengers: Doomsday — Release Date, Cast, Budget & Trailer Breakdown</h1>
+      <p>Robert Downey Jr. returns as Doctor Doom in Marvel's biggest multiverse event. Check release date, cast details, and streaming partner updates.</p>
+      <button class="btn-primary" onclick="openArticle(0)">Read Full Article</button>
+    </section>
+
+    <div class="container">
+      <h2 class="section-title" id="grid-heading">Latest Movie Reviews, OTT & Box Office</h2>
+      <div class="grid" id="movie-grid"></div>
+    </div>
+  </div>
+
+  <!-- Full Article View -->
+  <div id="article-view">
+    <button class="back-btn" onclick="showHome()">← Back to All Updates</button>
+    <div id="article-content"></div>
+  </div>
+
+  <!-- Legal Pages Section -->
+  <div id="legal-view" class="legal-box">
+    <button class="back-btn" onclick="showHome()">← Close</button>
+    <div id="legal-content"></div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-links">
+      <button onclick="showLegal('about')">About Us</button>
+      <button onclick="showLegal('contact')">Contact Us</button>
+      <button onclick="showLegal('privacy')">Privacy Policy</button>
+      <button onclick="showLegal('disclaimer')">Disclaimer & DMCA</button>
+    </div>
+    <p>© 2026 CinePulse Entertainment Media. All rights reserved. We only provide official reviews, news & legal OTT guides.</p>
+  </footer>
+
+  <script>
+    // YAHAN APNE NAYE ARTICLES ADD KAREIN
+    const movies = [
+      {
+        title: "Avengers: Doomsday (2026)",
+        category: "Upcoming",
+        rating: "9.2/10 Hyped",
+        ott: "Theaters (18 Dec 2026) → JioHotstar",
+        boxOffice: "Expected ₹2000+ Cr Worldwide",
+        poster: "https://images.unsplash.com/photo-1635805737707-575885ab0820?auto=format&fit=crop&w=600&q=80",
+        trailer: "https://www.youtube.com/embed/TcMBFSGVi1c",
+        summary: "Marvel Studios' biggest Phase 6 event directed by the Russo Brothers, starring Robert Downey Jr. as Doctor Doom.",
+        fullReview: "Avengers: Doomsday is easily the most anticipated theatrical release of December 2026. With the Russo Brothers back in the director's chair and Robert Downey Jr. taking on the iconic role of Victor Von Doom, expectations are sky-high. After its theatrical run, the film will stream exclusively on JioHotstar in India."
+      },
+      {
+        title: "Pushpa 2: The Rule — OTT & Box Office Verdict",
+        category: "OTT Guide",
+        rating: "4.5/5 ★",
+        ott: "Streaming Now on Netflix",
+        boxOffice: "₹1,800+ Cr (All-Time Blockbuster)",
+        poster: "https://images.unsplash.com/photo-1594909122845-11baa439b7bf?auto=format&fit=crop&w=600&q=80",
+        trailer: "https://www.youtube.com/embed/g3JUbgOHgdw",
+        summary: "Allu Arjun's mass action entertainer has shattered box office records and is now streaming with extended footage.",
+        fullReview: "Pushpa 2 delivers non-stop mass elevation moments, powerhouse performances by Allu Arjun and Fahadh Faasil, and chartbuster music. Fans who missed it in theaters can watch the reloaded version legally on Netflix in Hindi, Telugu, Tamil, and Malayalam."
+      },
+      {
+        title: "Kalki 2898 AD — Full Review & Streaming Guide",
+        category: "Review",
+        rating: "4.0/5 ★",
+        ott: "Netflix (Hindi) & Prime Video (South)",
+        boxOffice: "₹1,100+ Cr (Superhit)",
+        poster: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80",
+        trailer: "https://www.youtube.com/embed/kQDd1AhGIHk",
+        summary: "Nag Ashwin blends Indian mythology with futuristic sci-fi visuals starring Prabhas, Amitabh Bachchan & Deepika Padukone.",
+        fullReview: "The second half and climax of Kalki 2898 AD set a new benchmark for Indian sci-fi cinema. Amitabh Bachchan steals the show as Ashwatthama. The Hindi version is streaming on Netflix, while Telugu, Tamil, Kannada, and Malayalam versions are available on Amazon Prime Video."
+      },
+      {
+        title: "Stree 2 — Box Office Collection & OTT Platform",
+        category: "Box Office",
+        rating: "4.5/5 ★",
+        ott: "Streaming on Amazon Prime Video",
+        boxOffice: "₹870+ Cr (Historic Blockbuster)",
+        poster: "https://images.unsplash.com/photo-1509248961158-e54f6934749c?auto=format&fit=crop&w=600&q=80",
+        trailer: "https://www.youtube.com/embed/KVnheXywIbY",
+        summary: "Rajkummar Rao and Shraddha Kapoor's horror-comedy became the highest-grossing Hindi film of its release window.",
+        fullReview: "With sharp comedy, genuine scares, and surprise cameos, Stree 2 dominated the box office for weeks. Made on a controlled budget, its ROI makes it one of Bollywood's biggest blockbusters. Stream it now on Amazon Prime Video."
+      }
+    ];
+
+    const grid = document.getElementById("movie-grid");
+
+    function renderMovies(list) {
+      grid.innerHTML = "";
+      list.forEach((m) => {
+        const realIndex = movies.indexOf(m);
+        grid.innerHTML += `
+          <div class="card" onclick="openArticle(${realIndex})">
+            <img src="${m.poster}" alt="${m.title}" />
+            <div class="card-body">
+              <div>
+                <span class="badge">${m.category}</span>
+                <h3>${m.title}</h3>
+                <p class="meta">${m.ott}</p>
+              </div>
+              <div class="card-footer">
+                <span>${m.rating}</span>
+                <span>Read More →</span>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function filterCategory(cat, btn) {
+      showHome();
+      document.querySelectorAll("#nav-links button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("grid-heading").innerText = cat === "All" ? "Latest Movie Reviews, OTT & Box Office" : cat + " Updates";
+      if (cat === "All") renderMovies(movies);
+      else renderMovies(movies.filter(m => m.category === cat));
+    }
+
+    function searchMovies() {
+      const q = document.getElementById("searchInput").value.toLowerCase();
+      showHome();
+      const filtered = movies.filter(m =>
+        m.title.toLowerCase().includes(q) ||
+        m.ott.toLowerCase().includes(q) ||
+        m.category.toLowerCase().includes(q)
+      );
+      renderMovies(filtered);
+    }
+
+    function openArticle(index) {
+      const m = movies[index];
+      document.getElementById("home-view").style.display = "none";
+      document.getElementById("legal-view").style.display = "none";
+      document.getElementById("article-view").style.display = "block";
+      window.scrollTo(0, 0);
+
+      document.getElementById("article-content").innerHTML = `
+        <div class="article-header">
+          <img src="${m.poster}" alt="${m.title}" />
+          <div class="article-info">
+            <span class="badge">${m.category}</span>
+            <h1>${m.title}</h1>
+            <p style="color:#bbb; margin-bottom:15px;">${m.summary}</p>
+            <table class="info-table">
+              <tr><th>Rating / Buzz</th><td>${m.rating}</td></tr>
+              <tr><th>Where to Watch (OTT)</th><td style="color:#46d369; font-weight:700;">${m.ott}</td></tr>
+              <tr><th>Box Office Status</th><td>${m.boxOffice}</td></tr>
+            </table>
+          </div>
+        </div>
+        <h2 class="section-title">Official Trailer</h2>
+        <div class="trailer-box">
+          <iframe width="100%" height="400" src="${m.trailer}" frameborder="0" allowfullscreen></iframe>
+        </div>
+        <h2 class="section-title">Detailed Review & Guide</h2>
+        <p class="article-text">${m.fullReview}</p>
+      `;
+    }
+
+    function showHome() {
+      document.getElementById("article-view").style.display = "none";
+      document.getElementById("legal-view").style.display = "none";
+      document.getElementById("home-view").style.display = "block";
+    }
+
+    function showLegal(type) {
+      document.getElementById("home-view").style.display = "none";
+      document.getElementById("article-view").style.display = "none";
+      const box = document.getElementById("legal-view");
+      const content = document.getElementById("legal-content");
+      box.style.display = "block";
+
+      const pages = {
+        about: "<h2>About Us</h2><p>CinePulse is an independent entertainment news portal providing honest movie reviews, box office tracking, and legal OTT streaming guides.</p>",
+        contact: "<h2>Contact Us</h2><p>For PR, review requests, or queries, email us at: <b>contact@cinepulse.in</b></p>",
+        privacy: "<h2>Privacy Policy</h2><p>We respect your privacy. We use standard analytics and Google AdSense cookies to improve user experience.</p>",
+        disclaimer: "<h2>Disclaimer & DMCA</h2><p>CinePulse does NOT host, upload, or provide pirated movie download links. All trailers are embedded via official YouTube channels and OTT links point only to legal platforms.</p>"
+      };
+      content.innerHTML = pages[type];
+    }
+
+    // Initial Load
+    renderMovies(movies);
+  </script>
+</body>
+</html>
